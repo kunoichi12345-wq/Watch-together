@@ -2,92 +2,115 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ดูหนังด้วยกัน</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1d1a2b;--card:#2a2640;--line:#3d3860;--tx:#f1ecf7;--mute:#a9a2c4;--pink:#ff9bb0;--teal:#6fd3c0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Sarabun,system-ui,sans-serif;padding:0 14px 40px}
-h1,h2{font-family:Mitr,sans-serif;font-weight:500;margin:0}
-.wrap{max-width:760px;margin:0 auto}
+:root{--g:rgba(255,255,255,.08);--gb:rgba(255,255,255,.16);--tx:#f4f4f7;--mute:#9b9bab;--pink:#ff9bb0;--teal:#6fd3c0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-button,input,select{font:inherit;color:inherit}
-input,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-button{background:var(--pink);color:#2a1020;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer}
-button.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-#join{max-width:360px;margin:18vh auto 0;display:grid;gap:12px}
-#join h1{font-size:30px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-header h1{font-size:22px}
-#status{font-size:14px;color:var(--mute)}
-#status.ok{color:var(--teal)}
-.tabs{display:flex;gap:8px;margin:6px 0 14px}
-.tabs button{flex:1}
-.tabs button:not(.on){background:var(--card);color:var(--mute)}
-#player{background:var(--card);border-radius:14px;padding:12px;margin-bottom:16px}
-video{width:100%;max-height:60vh;background:#000;border-radius:10px;display:block}
-#now{margin:0 0 8px;font-family:Mitr,sans-serif}
-#hint{color:var(--mute);font-size:14px;margin:8px 0 0}
-.title{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.eps{display:grid;gap:6px;margin-top:10px}
-.ep{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
-.ep.cur{border-color:var(--pink)}
-.ep span{flex:1}
-.ep input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal);padding:0}
-.ep button{padding:6px 12px}
+body{margin:0;background:#000;color:var(--tx);font:16px/1.5 Sarabun,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(45vmax 45vmax at 10% 5%,rgba(255,155,176,.16),transparent),radial-gradient(45vmax 45vmax at 95% 85%,rgba(111,211,192,.13),transparent)}
+h2{font-family:Mitr,sans-serif;font-weight:500;margin:0 0 4px}
+.glass{background:var(--g);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+button,input,select,textarea{font:inherit;color:inherit}
+.in{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--gb);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+textarea.in{min-height:80px;resize:vertical}
+select.in option{color:#000}
+button{background:var(--pink);color:#2a1020;border:0;border-radius:12px;padding:9px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:var(--g);color:var(--tx);border:1px solid var(--gb)}
+button:focus-visible,.in:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .done{color:var(--teal);font-size:14px}
-#add{display:grid;gap:8px;background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px}
-.empty{color:var(--mute);text-align:center;padding:24px 0}
+.empty{color:var(--mute);text-align:center;padding:60px 0}
+#login{max-width:340px;margin:16vh auto 0;padding:24px;border-radius:24px}
+#main{padding:84px 16px calc(110px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto}
+/* top notch */
+#tnav{position:fixed;top:0;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:calc(8px + env(safe-area-inset-top)) 10px 10px;border-radius:0 0 28px 28px;border-top:0;z-index:20}
+#tnav button{background:none;color:var(--mute);padding:7px 14px;border-radius:18px}
+#tnav button.on{background:rgba(255,255,255,.16);color:var(--tx)}
+/* bottom expanding */
+#bnav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:32px;z-index:20}
+#bnav button{display:flex;align-items:center;background:none;color:var(--mute);padding:10px 13px;border-radius:26px;transition:all .35s}
+#bnav button span{max-width:0;overflow:hidden;white-space:nowrap;transition:all .35s;opacity:0}
+#bnav button.on{background:rgba(255,255,255,.16);color:var(--tx)}
+#bnav button.on span{max-width:90px;opacity:1;margin-left:8px}
+/* cover flow */
+.cf{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px calc(50% - 85px);scrollbar-width:none}
+.cf::-webkit-scrollbar{display:none}
+.cc{flex:none;width:170px;height:255px;margin:0 -25px;scroll-snap-align:center;border-radius:16px;background:#1b1b24 center/cover;border:1px solid var(--gb);display:flex;align-items:flex-end;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.7);cursor:pointer;transition:transform .08s}
+.cc b{font-family:Mitr,sans-serif;font-weight:500}
+#cinfo{text-align:center;margin-top:8px}
+#cinfo p{color:var(--mute);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-top:12px}
+.gc{aspect-ratio:2/3;border-radius:14px;background:#1b1b24 center/cover;border:1px solid var(--gb);display:flex;align-items:flex-end;padding:8px;font-size:14px;cursor:pointer}
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:540px;max-height:90vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px;background:rgba(30,30,40,.72)}
+.top{display:flex;gap:14px;margin-bottom:12px}
+.top .pic{width:96px;height:144px;flex:none;border-radius:12px;background:#1b1b24 center/cover}
+.eps{display:grid;gap:6px;margin:10px 0}
+.ep{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--gb);border-radius:12px}
+.ep span{flex:1}
+.ep input{width:22px;height:22px;accent-color:var(--teal)}
+.ep button{padding:5px 12px}
+video{width:100%;max-height:55vh;background:#000;border-radius:14px;display:block}
+.close{float:right;padding:4px 12px}
 </style>
 </head>
 <body>
-<div id="join">
-  <h1>ดูหนังด้วยกัน</h1>
-  <p style="color:var(--mute);margin:0">ใส่รหัสห้องเดียวกันทั้งสองคน แล้วจะเห็นรายการและการเล่นตรงกัน</p>
-  <input id="code" placeholder="รหัสห้อง เช่น love2026" autocomplete="off">
-  <button onclick="join()">เข้าห้อง</button>
+<div id="login" class="glass">
+  <h2 style="font-size:28px">ดูหนังด้วยกัน</h2>
+  <p style="color:var(--mute);margin:4px 0 14px">เข้าสู่ระบบ แล้วใส่รหัสห้องเดียวกับแฟน</p>
+  <input id="l-mail" class="in" type="email" placeholder="อีเมล" autocomplete="email">
+  <input id="l-pass" class="in" type="password" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" autocomplete="current-password">
+  <input id="l-room" class="in" placeholder="รหัสห้อง" autocomplete="off">
+  <div class="row"><button onclick="login(false)">เข้าสู่ระบบ</button><button class="ghost" onclick="login(true)">สมัครใหม่</button></div>
 </div>
 
-<div class="wrap" id="app" hidden>
-  <header>
-    <h1>ดูหนังด้วยกัน</h1>
-    <div id="status">กำลังเชื่อมต่อ…</div>
-  </header>
+<div id="app" hidden>
+  <nav id="tnav" class="glass">
+    <button data-t="movie" onclick="setTab('movie')">ภาพยนตร์</button>
+    <button data-t="series" onclick="setTab('series')">ซีรีย์</button>
+    <button data-t="show" onclick="setTab('show')">รายการ</button>
+  </nav>
+  <main id="main"></main>
+  <nav id="bnav" class="glass"></nav>
+</div>
 
-  <div id="player" hidden>
-    <p id="now"></p>
-    <video id="v" controls playsinline></video>
-    <p id="hint"></p>
-    <input type="file" id="file" accept="video/*" style="margin-top:8px">
+<div class="sheet" id="dt" hidden onclick="if(event.target===this)closeDetail()"><div class="panel glass" id="dp"></div></div>
+
+<div class="sheet" id="pl" hidden>
+  <div class="panel glass">
+    <button class="ghost close" onclick="closePlayer()">ปิด</button>
+    <h2 id="now"></h2>
+    <p id="hint" style="color:var(--mute);margin:4px 0 10px"></p>
+    <video id="v" controls playsinline hidden></video>
+    <input type="file" id="file" accept="video/*" class="in">
+    <p id="status" style="font-size:13px;color:var(--mute);margin:6px 0 0"></p>
   </div>
+</div>
 
-  <div class="tabs">
-    <button id="t-movie" class="on" onclick="setTab('movie')">ภาพยนตร์</button>
-    <button id="t-series" onclick="setTab('series')">ซีรีส์</button>
-  </div>
-
-  <div id="list"></div>
-
-  <button class="ghost" style="width:100%;margin:6px 0 12px" onclick="$('#add').hidden=!$('#add').hidden">+ เพิ่มเรื่องใหม่</button>
-  <div id="add" hidden>
-    <input id="n-name" placeholder="ชื่อเรื่อง">
-    <select id="n-type" onchange="$('#n-eps').hidden=this.value!=='series'">
-      <option value="movie">ภาพยนตร์</option>
-      <option value="series">ซีรีส์</option>
+<div class="sheet" id="ed" hidden onclick="if(event.target===this)$('#ed').hidden=true">
+  <div class="panel glass">
+    <h2 id="ed-h">เพิ่มเรื่องใหม่</h2>
+    <input id="e-name" class="in" placeholder="ชื่อเรื่อง">
+    <select id="e-type" class="in" onchange="$('#e-eps').hidden=this.value==='movie'">
+      <option value="movie">ภาพยนตร์</option><option value="series">ซีรีย์</option><option value="show">รายการ</option>
     </select>
-    <input id="n-eps" type="number" min="1" placeholder="จำนวนตอน" hidden>
-    <button onclick="addTitle()">บันทึก</button>
+    <input id="e-eps" class="in" type="number" min="1" placeholder="จำนวนตอน" hidden>
+    <textarea id="e-desc" class="in" placeholder="รายละเอียด / เรื่องย่อ"></textarea>
+    <input id="e-link" class="in" placeholder="ลิงก์ดาวน์โหลด (Google Drive)">
+    <label style="color:var(--mute);font-size:14px">โปสเตอร์ (ปล่อยว่างถ้าไม่เปลี่ยน)</label>
+    <input id="e-poster" class="in" type="file" accept="image/*">
+    <div class="row"><button onclick="saveTitle()">บันทึก</button><button class="ghost" onclick="$('#ed').hidden=true">ยกเลิก</button><button class="ghost" id="e-del" onclick="delTitle()">ลบเรื่องนี้</button></div>
   </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-// ===== ใส่ค่า Firebase config ของโปรเจกต์ใหม่ตรงนี้ =====
 const firebaseConfig = {
   apiKey: "AIzaSyDBXBZ5rTbQ_q39HmUPSc2-wKbnfIACAaw",
   authDomain: "watch-together-b2183.firebaseapp.com",
@@ -97,38 +120,41 @@ const firebaseConfig = {
   messagingSenderId: "695192225044",
   appId: "1:695192225044:web:84b0510005ac0635a66e01"
 };
-// =========================================================
-
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const me = Math.random().toString(36).slice(2, 8);
-const v = $('#v');
-let db, ref, off = 0, lib = {}, watched = {}, cur = null, tab = 'movie', applying = false, hasFile = false;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const v = $('#v'), me = Math.random().toString(36).slice(2, 8);
+const TYPES = {movie:'ภาพยนตร์', series:'ซีรีย์', show:'รายการ'};
+const IC = {home:'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z', search:'M11 4a7 7 0 100 14 7 7 0 000-14zm9 16l-4-4', heart:'M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z', user:'M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9a8 8 0 0116 0'};
+const svg = n => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const NAV = [['home','หน้าแรก','home'],['search','ค้นหา','search'],['fav','รายการโปรด','heart'],['profile','โปรไฟล์','user']];
+let db, auth, ref, user, uid, off = 0, entered = false, lib = {}, watched = {}, favs = {}, adminUid = null;
+let cur = null, tab = 'movie', page = 'home', qv = '', openId = null, editId = null, applying = false, hasFile = false, lastMid = null;
 
-$('#code').value = localStorage.getItem('room') || '';
+$('#l-room').value = localStorage.getItem('room') || '';
+firebase.initializeApp(firebaseConfig);
+db = firebase.database(); auth = firebase.auth();
+auth.onAuthStateChanged(u => { user = u; if (u) { uid = u.uid; if (localStorage.getItem('room')) enter(); } });
 
-function join() {
-  const code = $('#code').value.trim().toLowerCase().replace(/[^a-z0-9ก-๙_-]/g, '');
-  if (!code) return;
-  localStorage.setItem('room', code);
-  try {
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.database();
-  } catch (e) { alert('Firebase config ไม่ถูกต้อง'); return; }
-  ref = db.ref('rooms/' + code);
-  $('#join').hidden = true; $('#app').hidden = false;
-  listen();
+function login(signup) {
+  const room = $('#l-room').value.trim().toLowerCase().replace(/[^a-z0-9ก-๙_-]/g, '');
+  if (!room) return alert('ใส่รหัสห้องก่อน');
+  localStorage.setItem('room', room);
+  const m = $('#l-mail').value.trim(), p = $('#l-pass').value;
+  (signup ? auth.createUserWithEmailAndPassword(m, p) : auth.signInWithEmailAndPassword(m, p)).then(enter).catch(e => alert(e.message));
 }
+function logout() { auth.signOut().then(() => location.reload()); }
+function leaveRoom() { localStorage.removeItem('room'); location.reload(); }
 
-function listen() {
+function enter() {
+  if (entered || !uid) return; entered = true;
+  ref = db.ref('rooms/' + localStorage.getItem('room'));
+  $('#login').hidden = true; $('#app').hidden = false;
   db.ref('.info/serverTimeOffset').on('value', s => off = s.val() || 0);
-  db.ref('.info/connected').on('value', s => {
-    const ok = s.val();
-    $('#status').textContent = ok ? 'เชื่อมต่อแล้ว' : 'หลุดการเชื่อมต่อ…';
-    $('#status').className = ok ? 'ok' : '';
-  });
+  db.ref('.info/connected').on('value', s => $('#status').textContent = s.val() ? 'เชื่อมต่อแล้ว' : 'หลุดการเชื่อมต่อ…');
   ref.child('library').on('value', s => { lib = s.val() || {}; render(); });
-  ref.child('watched').on('value', s => { watched = s.val() || {}; render(); });
+  ref.child('admin').on('value', s => { adminUid = s.val(); render(); });
+  ref.child('watched').on('value', s => { watched = s.val() || {}; refreshDetail(); });
+  db.ref('users/' + uid + '/favs').on('value', s => { favs = s.val() || {}; if (page === 'fav') render(); refreshDetail(); });
   ref.child('current').on('value', s => {
     const c = s.val();
     if (c && c.by !== me && c.key !== cur) { cur = c.key; hasFile = false; v.removeAttribute('src'); showPlayer(); }
@@ -137,104 +163,140 @@ function listen() {
     const st = s.val();
     if (st && st.by !== me && st.key === cur && hasFile) applyRemote(st);
   });
-}
-
-function nameOf(key) {
-  const [id, i] = key.split('_');
-  const t = lib[id]; if (!t) return '';
-  return t.type === 'series' ? `${t.name} · ตอนที่ ${+i + 1}` : t.name;
-}
-
-function showPlayer() {
-  $('#player').hidden = !cur;
-  if (!cur) return;
-  $('#now').textContent = nameOf(cur);
-  $('#hint').textContent = hasFile ? '' : 'เลือกไฟล์วิดีโอเรื่องนี้จากเครื่อง (ต้องเป็นไฟล์เดียวกับอีกคน)';
-  $('#file').hidden = hasFile;
-  v.hidden = !hasFile;
-}
-
-function openItem(key) {
-  cur = key; hasFile = false; v.removeAttribute('src');
-  ref.child('current').set({ key, by: me });
-  showPlayer();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-$('#file').addEventListener('change', e => {
-  const f = e.target.files[0]; if (!f) return;
-  v.src = URL.createObjectURL(f); hasFile = true; e.target.value = '';
-  showPlayer();
-  v.addEventListener('loadedmetadata', async () => {
-    const st = (await ref.child('state').get()).val();
-    if (st && st.key === cur) applyRemote(st);
-  }, { once: true });
-});
-
-function send() {
-  if (applying || !hasFile) return;
-  ref.child('state').set({ key: cur, playing: !v.paused, time: v.currentTime, by: me, ts: firebase.database.ServerValue.TIMESTAMP });
-}
-['play', 'pause', 'seeked'].forEach(ev => v.addEventListener(ev, send));
-v.addEventListener('ended', () => { if (cur) ref.child('watched/' + cur).set(true); });
-
-function applyRemote(st) {
-  applying = true;
-  let t = st.time;
-  if (st.playing) t += (Date.now() + off - st.ts) / 1000;
-  if (Math.abs(v.currentTime - t) > 1.2) v.currentTime = t;
-  if (st.playing) v.play().catch(() => { $('#hint').textContent = 'แตะปุ่มเล่นเพื่อเริ่มดูพร้อมกัน'; });
-  else v.pause();
-  setTimeout(() => applying = false, 900);
-}
-
-function setTab(t) {
-  tab = t;
-  $('#t-movie').classList.toggle('on', t === 'movie');
-  $('#t-series').classList.toggle('on', t === 'series');
   render();
 }
 
-function addTitle() {
-  const name = $('#n-name').value.trim(), type = $('#n-type').value;
-  const eps = Math.max(1, +$('#n-eps').value || 1);
-  if (!name) return;
-  const id = ref.child('library').push().key;
-  ref.child('library/' + id).set({ name, type, eps: type === 'series' ? eps : 1 });
-  $('#n-name').value = ''; $('#n-eps').value = ''; $('#add').hidden = true;
-  setTab(type);
-}
-
-function toggleWatched(key, on) { ref.child('watched/' + key).set(on ? true : null); }
-
-function delTitle(id) {
-  if (!confirm('ลบเรื่องนี้ออกจากรายการ?')) return;
-  ref.child('library/' + id).remove();
-  Object.keys(watched).filter(k => k.startsWith(id)).forEach(k => ref.child('watched/' + k).remove());
-}
+/* ---------- navigation & pages ---------- */
+function go(p) { page = p; render(); }
+function setTab(t) { tab = t; lastMid = null; render(); }
+const isAdmin = () => adminUid && adminUid === uid;
 
 function render() {
-  const items = Object.entries(lib).filter(([, t]) => t.type === tab);
-  if (!items.length) { $('#list').innerHTML = '<p class="empty">ยังไม่มีเรื่องในหมวดนี้ กด “เพิ่มเรื่องใหม่” ด้านล่าง</p>'; showPlayer(); return; }
-  $('#list').innerHTML = items.map(([id, t]) => {
-    if (t.type === 'movie') {
-      const w = watched[id];
-      return `<div class="title"><div class="row"><h2>${esc(t.name)}</h2>
-        <div class="row">${w ? '<span class="done">ดูแล้ว</span>' : ''}
-        <button onclick="openItem('${id}')">เปิดดู</button>
-        <button class="ghost" onclick="toggleWatched('${id}',${!w})">${w ? 'ยกเลิก' : 'ติ๊กว่าดูแล้ว'}</button>
-        <button class="ghost" onclick="delTitle('${id}')">ลบ</button></div></div></div>`;
-    }
-    const n = [...Array(t.eps).keys()];
-    const cnt = n.filter(i => watched[id + '_' + i]).length;
-    return `<div class="title"><div class="row"><h2>${esc(t.name)}</h2>
-      <div class="row"><span class="done">ดูแล้ว ${cnt}/${t.eps}</span><button class="ghost" onclick="delTitle('${id}')">ลบ</button></div></div>
-      <div class="eps">${n.map(i => { const k = id + '_' + i;
-        return `<div class="ep${cur === k ? ' cur' : ''}">
-          <input type="checkbox" ${watched[k] ? 'checked' : ''} onchange="toggleWatched('${k}',this.checked)" aria-label="ดูตอนที่ ${i + 1} แล้ว">
-          <span>ตอนที่ ${i + 1}</span><button onclick="openItem('${k}')">เปิดดู</button></div>`; }).join('')}</div></div>`;
-  }).join('');
-  showPlayer();
+  if (!entered) return;
+  $('#bnav').innerHTML = NAV.map(([k, l, i]) => `<button class="${page === k ? 'on' : ''}" onclick="go('${k}')" aria-label="${l}">${svg(i)}<span>${l}</span></button>`).join('');
+  $('#tnav').hidden = page !== 'home';
+  document.querySelectorAll('#tnav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  const m = $('#main');
+  if (page === 'home') {
+    const old = $('#cf'), sl = old ? old.scrollLeft : 0;
+    const list = Object.entries(lib).filter(([, t]) => t.type === tab);
+    m.innerHTML = list.length
+      ? `<div class="cf" id="cf">${list.map(([id, t]) => `<div class="cc" data-id="${id}" ${t.poster ? `style="background-image:url(${t.poster})"` : ''}>${t.poster ? '' : `<b>${esc(t.name)}</b>`}</div>`).join('')}</div><div id="cinfo"></div>`
+      : `<p class="empty">ยังไม่มี${TYPES[tab]}${isAdmin() ? '' : ' รอแอดมินเพิ่มเรื่อง'}</p>`;
+    const cf = $('#cf');
+    if (cf) { cf.scrollLeft = sl; cf.onscroll = fx; fx(); }
+  } else if (page === 'search') {
+    m.innerHTML = `<input class="in" placeholder="ค้นหาชื่อเรื่อง…" value="${esc(qv)}" oninput="qv=this.value;grid()"><div id="gr" class="gr"></div>`; grid();
+  } else if (page === 'fav') {
+    m.innerHTML = '<h2>รายการโปรด</h2><div id="gr" class="gr"></div>'; grid();
+  } else {
+    m.innerHTML = `<div class="glass" style="border-radius:22px;padding:18px"><h2>โปรไฟล์</h2>
+      <p style="margin:4px 0">${esc(user && user.email)}</p>
+      <p style="color:var(--mute);margin:0 0 12px">ห้อง: ${esc(localStorage.getItem('room'))} · ${isAdmin() ? 'แอดมิน' : 'ผู้ชม'}</p>
+      <div class="row">${!adminUid ? '<button onclick="claimAdmin()">ตั้งเป็นแอดมิน</button>' : ''}${isAdmin() ? '<button onclick="openEdit(null)">+ เพิ่มเรื่องใหม่</button>' : ''}
+      <button class="ghost" onclick="leaveRoom()">เปลี่ยนห้อง</button><button class="ghost" onclick="logout()">ออกจากระบบ</button></div></div>`;
+  }
+  refreshDetail();
+}
+
+function fx() {
+  const c = $('#cf'); if (!c) return;
+  const mid = c.scrollLeft + c.clientWidth / 2; let best = null, bd = 1e9;
+  c.querySelectorAll('.cc').forEach(e => {
+    const d = (e.offsetLeft + e.offsetWidth / 2 - mid) / 120, a = Math.abs(d);
+    if (a < bd) { bd = a; best = e; }
+    e.style.transform = `perspective(700px) translateZ(${-Math.min(a, 3) * 70}px) rotateY(${Math.max(-1, Math.min(1, -d)) * 55}deg) scale(${1 - Math.min(a, 2) * .06})`;
+    e.style.zIndex = 100 - Math.round(a * 10);
+    e.classList.toggle('mid', a < .5);
+  });
+  if (best && best.dataset.id !== lastMid) {
+    lastMid = best.dataset.id; const t = lib[lastMid];
+    $('#cinfo').innerHTML = `<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>`;
+  }
+}
+$('#main').addEventListener('click', e => {
+  const c = e.target.closest('.cc'); if (c) { c.classList.contains('mid') ? openDetail(c.dataset.id) : c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
+  const g = e.target.closest('.gc'); if (g) openDetail(g.dataset.id);
+});
+
+function grid() {
+  const el = $('#gr'); if (!el) return;
+  let items = Object.entries(lib);
+  if (page === 'fav') items = items.filter(([id]) => favs[id]);
+  else if (qv.trim()) items = items.filter(([, t]) => t.name.toLowerCase().includes(qv.trim().toLowerCase()));
+  el.innerHTML = items.length ? items.map(([id, t]) => `<div class="gc" data-id="${id}" ${t.poster ? `style="background-image:url(${t.poster})"` : ''}>${t.poster ? '' : esc(t.name)}</div>`).join('') : '<p class="empty" style="grid-column:1/-1">ไม่พบรายการ</p>';
+}
+
+/* ---------- detail sheet ---------- */
+function openDetail(id) { openId = id; $('#dt').hidden = false; refreshDetail(); }
+function closeDetail() { openId = null; $('#dt').hidden = true; }
+function refreshDetail() {
+  if (!openId || $('#dt').hidden) return;
+  const t = lib[openId]; if (!t) return closeDetail();
+  const id = openId, link = /^https?:\/\//.test(t.link || '') ? t.link : '';
+  const body = t.type === 'movie'
+    ? `<div class="row"><button onclick="openPlayer('${id}')">▶ เปิดดู</button><button class="ghost" onclick="tw('${id}',${!watched[id]})">${watched[id] ? 'ดูแล้ว ✓' : 'ติ๊กว่าดูแล้ว'}</button></div>`
+    : `<div class="eps">${[...Array(t.eps || 1).keys()].map(i => { const k = id + '_' + i; return `<div class="ep"><input type="checkbox" ${watched[k] ? 'checked' : ''} onchange="tw('${k}',this.checked)" aria-label="ดูตอนที่ ${i + 1} แล้ว"><span>ตอนที่ ${i + 1}</span><button onclick="openPlayer('${k}')">เปิดดู</button></div>`; }).join('')}</div>`;
+  $('#dp').innerHTML = `<button class="ghost close" onclick="closeDetail()">ปิด</button>
+    <div class="top"><div class="pic" ${t.poster ? `style="background-image:url(${t.poster})"` : ''}></div>
+    <div><h2>${esc(t.name)}</h2><div class="done">${TYPES[t.type]}</div><p style="color:var(--mute);margin:6px 0 0">${esc(t.desc)}</p></div></div>
+    ${body}
+    <div class="row" style="margin-top:8px">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener"><button class="ghost">⬇ ดาวน์โหลด</button></a>` : ''}
+    <button class="ghost" onclick="tf('${id}')">${favs[id] ? '♥ ในรายการโปรด' : '♡ รายการโปรด'}</button>
+    ${isAdmin() ? `<button class="ghost" onclick="openEdit('${id}')">แก้ไข</button>` : ''}</div>`;
+}
+const tw = (k, on) => ref.child('watched/' + k).set(on ? true : null);
+const tf = id => db.ref('users/' + uid + '/favs/' + id).set(favs[id] ? null : true);
+const claimAdmin = () => ref.child('admin').set(uid).catch(e => alert(e.message));
+
+/* ---------- admin editing ---------- */
+function openEdit(id) {
+  editId = id; const t = lib[id] || {};
+  $('#ed-h').textContent = id ? 'แก้ไขเรื่อง' : 'เพิ่มเรื่องใหม่';
+  $('#e-name').value = t.name || ''; $('#e-type').value = t.type || 'movie';
+  $('#e-eps').value = t.eps > 1 ? t.eps : ''; $('#e-eps').hidden = (t.type || 'movie') === 'movie';
+  $('#e-desc').value = t.desc || ''; $('#e-link').value = t.link || ''; $('#e-poster').value = '';
+  $('#e-del').hidden = !id; $('#ed').hidden = false;
+}
+function poster(f) {
+  return new Promise(r => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = 300; c.height = 450; const x = c.getContext('2d'), s = Math.max(300 / i.width, 450 / i.height); x.drawImage(i, (300 - i.width * s) / 2, (450 - i.height * s) / 2, i.width * s, i.height * s); r(c.toDataURL('image/jpeg', .75)); }; i.src = URL.createObjectURL(f); });
+}
+async function saveTitle() {
+  const name = $('#e-name').value.trim(); if (!name) return alert('ใส่ชื่อเรื่อง');
+  const id = editId || ref.child('library').push().key, type = $('#e-type').value, f = $('#e-poster').files[0];
+  const d = { name, type, eps: type === 'movie' ? 1 : Math.max(1, +$('#e-eps').value || 1), desc: $('#e-desc').value.trim(), link: $('#e-link').value.trim(), poster: f ? await poster(f) : ((lib[id] || {}).poster || '') };
+  ref.child('library/' + id).set(d).then(() => { $('#ed').hidden = true; tab = type; lastMid = null; }).catch(e => alert(e.message));
+}
+function delTitle() {
+  if (!editId || !confirm('ลบเรื่องนี้?')) return;
+  Object.keys(watched).filter(k => k.startsWith(editId)).forEach(k => ref.child('watched/' + k).remove());
+  ref.child('library/' + editId).remove(); $('#ed').hidden = true; closeDetail();
+}
+
+/* ---------- player & sync ---------- */
+function nameOf(k) { const [id, i] = k.split('_'), t = lib[id]; return !t ? '' : t.type === 'movie' ? t.name : `${t.name} · ตอนที่ ${+i + 1}`; }
+function showPlayer() {
+  $('#pl').hidden = !cur; if (!cur) return;
+  $('#now').textContent = nameOf(cur);
+  $('#hint').textContent = hasFile ? '' : 'เลือกไฟล์วิดีโอเรื่องนี้จากเครื่อง (ต้องเป็นไฟล์เดียวกับอีกคน)';
+  $('#file').hidden = hasFile; v.hidden = !hasFile;
+}
+function openPlayer(k) { cur = k; hasFile = false; v.removeAttribute('src'); ref.child('current').set({ key: k, by: me }); closeDetail(); showPlayer(); }
+function closePlayer() { v.pause(); $('#pl').hidden = true; }
+$('#file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  v.src = URL.createObjectURL(f); hasFile = true; e.target.value = ''; showPlayer();
+  v.addEventListener('loadedmetadata', async () => { const st = (await ref.child('state').get()).val(); if (st && st.key === cur) applyRemote(st); }, { once: true });
+});
+function send() { if (applying || !hasFile) return; ref.child('state').set({ key: cur, playing: !v.paused, time: v.currentTime, by: me, ts: firebase.database.ServerValue.TIMESTAMP }); }
+['play', 'pause', 'seeked'].forEach(ev => v.addEventListener(ev, send));
+v.addEventListener('ended', () => { if (cur) tw(cur, true); });
+function applyRemote(st) {
+  applying = true; let t = st.time;
+  if (st.playing) t += (Date.now() + off - st.ts) / 1000;
+  if (Math.abs(v.currentTime - t) > 1.2) v.currentTime = t;
+  if (st.playing) v.play().catch(() => $('#hint').textContent = 'แตะปุ่มเล่นเพื่อเริ่มดูพร้อมกัน'); else v.pause();
+  setTimeout(() => applying = false, 900);
 }
 </script>
 </body>
